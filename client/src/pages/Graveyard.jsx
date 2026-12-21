@@ -3,11 +3,13 @@ import { Link } from 'react-router';
 import { api } from '../api/client.js';
 import { ActionDialog } from '../components/ActionDialog.jsx';
 import { LoadState } from '../components/LoadState.jsx';
+import { useFarewell } from '../hooks/useFarewell.js';
 import { useLoad } from '../hooks/useLoad.js';
 import { describe, formatDate, formatRupees } from '../utils/format.js';
 
 export function Graveyard() {
   const { data, error, loading, reload } = useLoad(api.getGraveyard);
+  const { leaving, sayFarewell } = useFarewell(reload);
   const [chosen, setChosen] = useState(null);
   const [message, setMessage] = useState('');
 
@@ -15,11 +17,11 @@ export function Graveyard() {
   const finish = (text) => {
     close();
     setMessage(text);
-    reload();
+    sayFarewell('resurrect', chosen);
   };
 
   return (
-    <section className="page">
+    <section className="page cemetery">
       <h1>Graveyard</h1>
       <p className="toast" role="status">
         {message}
@@ -40,22 +42,25 @@ export function Graveyard() {
             more for every month they stay buried.
           </p>
           <ul className="graves">
-            {data.resources.map((resource) => (
-              <li key={resource.id}>
-                <div className="stone">
+            {data.resources.map((resource, index) => (
+              <li key={resource.id} style={{ '--order': index }}>
+                <div className={`stone ${leaving?.id === resource.id ? 'is-leaving' : ''}`}>
                   <h2>{resource.name}</h2>
                   <p>{describe(resource)}</p>
                   <p>Buried {formatDate(resource.buriedAt)}</p>
                   <p className="stone-saving">{formatRupees(resource.savedInr)} saved</p>
                 </div>
-                <button
-                  type="button"
-                  className="button-quiet"
-                  aria-label={`Resurrect ${resource.name}`}
-                  onClick={() => setChosen(resource)}
-                >
-                  Resurrect
-                </button>
+                <div className="grave-soil">
+                  <button
+                    type="button"
+                    className="button-quiet"
+                    disabled={leaving !== null}
+                    aria-label={`Resurrect ${resource.name}`}
+                    onClick={() => setChosen(resource)}
+                  >
+                    Resurrect
+                  </button>
+                </div>
               </li>
             ))}
           </ul>

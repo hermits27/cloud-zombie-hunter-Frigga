@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { api } from '../api/client.js';
 import { formatRupees } from '../utils/format.js';
 import { Dialog } from './Dialog.jsx';
+import { Rack } from './Rack.jsx';
 
 const ACTIONS = {
   keep: {
     button: 'Keep',
+    mood: 'kept',
     title: (name) => `Keep ${name}?`,
     text: () => 'It will not be checked for the next 30 days. Write why you still need it.',
     run: (resource, reason) => api.keep(resource.id, reason),
@@ -13,6 +15,7 @@ const ACTIONS = {
   },
   bury: {
     button: 'Bury',
+    mood: 'buried',
     title: (name) => `Bury ${name}?`,
     text: (resource) =>
       'This only updates your list. It does not delete the real resource. ' +
@@ -22,6 +25,7 @@ const ACTIONS = {
   },
   resurrect: {
     button: 'Resurrect',
+    mood: 'alive',
     title: (name) => `Resurrect ${name}?`,
     text: () => 'It goes back to your active resources and will be checked again.',
     run: (resource) => api.resurrect(resource.id),
@@ -59,7 +63,10 @@ export function ActionDialog({ kind, resource, onClose, onDone }) {
   return (
     <Dialog title={action.title(resource.name)} onClose={onClose}>
       <form onSubmit={handleSubmit}>
-        <p>{action.text(resource)}</p>
+        <div className="dialog-message">
+          {action.mood && <Rack mood={action.mood} />}
+          <p>{action.text(resource)}</p>
+        </div>
         {kind === 'keep' && (
           <label className="field">
             Reason

@@ -51,48 +51,51 @@ export function Resources() {
   }
 
   return (
-    <section className="page">
-      <div className="page-heading">
-        <h1>Resources</h1>
-        <div className="button-row">
-          <button type="button" onClick={() => setAction({ kind: 'add' })}>
-            Add resource
-          </button>
-          <button
-            type="button"
-            className="button-quiet"
-            onClick={() => setAction({ kind: 'import' })}
-          >
-            Upload CSV
-          </button>
+    <>
+      <section className="page-top">
+        <div className="page-heading">
+          <h1>Resources</h1>
+          <div className="button-row">
+            <button type="button" onClick={() => setAction({ kind: 'add' })}>
+              Add resource
+            </button>
+            <button
+              type="button"
+              className="button-quiet"
+              onClick={() => setAction({ kind: 'import' })}
+            >
+              Upload CSV
+            </button>
+          </div>
         </div>
-      </div>
+        <Filters params={params} onChange={setFilter} />
+      </section>
 
-      <Filters params={params} onChange={setFilter} />
+      <section className="page">
+        <p className="toast" role="status">
+          {message}
+        </p>
+        <LoadState loading={loading && !data} error={error} onRetry={reload} />
 
-      <p className="toast" role="status">
-        {message}
-      </p>
-      <LoadState loading={loading && !data} error={error} onRetry={reload} />
+        {data?.length > 0 && (
+          <ResourceTable
+            resources={data}
+            onAction={(kind, resource) => setAction({ kind, resource })}
+          />
+        )}
 
-      {data?.length > 0 && (
-        <ResourceTable
-          resources={data}
-          onAction={(kind, resource) => setAction({ kind, resource })}
-        />
-      )}
-
-      {data?.length === 0 && !query && <p>No resources yet. Add one, or upload a CSV file.</p>}
-      {data?.length === 0 && query && (
-        <>
-          <p>No resources match these filters.</p>
-          <button type="button" className="button-quiet" onClick={() => setParams({})}>
-            Clear filters
-          </button>
-        </>
-      )}
+        {data?.length === 0 && !query && <p>No resources yet. Add one, or upload a CSV file.</p>}
+        {data?.length === 0 && query && (
+          <>
+            <p>No resources match these filters.</p>
+            <button type="button" className="button-quiet" onClick={() => setParams({})}>
+              Clear filters
+            </button>
+          </>
+        )}
+      </section>
 
       {renderDialog()}
-    </section>
+    </>
   );
 }

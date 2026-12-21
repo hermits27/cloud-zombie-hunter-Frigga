@@ -1,4 +1,5 @@
 import { describe, formatRupees } from '../utils/format.js';
+import { Rack } from './Rack.jsx';
 import { Reasons } from './Reasons.jsx';
 
 const ACTION_LABELS = {
@@ -47,8 +48,13 @@ export function ResourceTable({ resources, onAction }) {
                 <span className="muted">{describe(resource)}</span>
               </th>
               <td>
-                <span className={`condition condition-${condition.toLowerCase()}`}>{condition}</span>
-                <Reasons resource={{ ...resource, warnings }} />
+                <div className="condition">
+                  <Rack mood={condition.toLowerCase()} />
+                  <div>
+                    <strong>{condition}</strong>
+                    <Reasons resource={{ ...resource, warnings }} />
+                  </div>
+                </div>
               </td>
               <td>{resource.owner || <span className="warning">No owner</span>}</td>
               <td className="number">{formatRupees(resource.monthlyCostInr)}</td>
