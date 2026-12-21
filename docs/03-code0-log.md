@@ -38,13 +38,37 @@ login and no limit on the number of requests.
 
 ## Activities
 
-Copy this block for each activity.
+Code0 did the reviews and wrote the first version of the tests. Its free model limit ran out
+after that, so the fixes were made with Claude. Each activity says who did what.
 
-### Activity N: title
+`TODO` marks what only the developer can fill in. Remove every TODO before submitting.
 
-- **Agent and model used:**
-- **What Code0 found or changed:**
-- **What was wrong or not useful:**
-- **What I checked myself, and how:**
-- **Final result (commit link):**
-- **Screenshot:**
+### Activity 1: Looking for bugs
+
+- **Agent and model used:** Bug Hunter, model TODO
+- **What Code0 found or changed:** It reported one bug: a CSV upload fails if a resource with the same name and provider already exists, and the good rows in that file are not saved. It changed no files.
+- **What was wrong or not useful:** The bug is not real. The code looks up existing resources by name for every provider, then compares name and provider together, so the duplicate is found before saving. Code0 called it "confirmed", but also said it had not run any tests.
+- **What was checked, and how:** Code0's exact steps were run against the real API, with Claude's help and a temporary database. The duplicate row was reported, and `fresh` was imported. The same file was also tried with `shared` saved for AWS only, and both rows were imported.
+- **What I checked myself:** TODO
+- **Final result (commit link):** No code change was needed for this claim. While checking it, Claude found a different, real bug: a badly formed address returned 500 instead of 400. Claude fixed it and added a test (35af1a9).
+- **Screenshot:** TODO
+
+### Activity 2: Adding CSV tests
+
+- **Agent and model used:** Test Writer, model TODO
+- **What Code0 found or changed:** It added three tests to `server/tests/importAndReports.test.js`: exactly 500 rows, a UTF-8 BOM with uppercase column names, and the same row twice in one file.
+- **What was wrong or not useful:** The three ideas are good, but every test row has one comma too many. That makes 9 values for 8 columns, so the app correctly rejects the rows. Code0 could not run the tests because of an `EPERM` file permission error, so it did not notice.
+- **What was checked, and how:** The same CSV text was sent to the real API, with Claude's help. As written, 0 rows were imported. With one comma removed, all three cases gave the result the tests expect.
+- **What I checked myself:** TODO
+- **Final result (commit link):** Claude removed the extra commas and made two test names clearer. All three tests failed before that and pass now (52008f9). The full run is 45 backend and 6 website tests.
+- **Screenshot:** TODO
+
+### Activity 3: Security review
+
+- **Agent and model used:** Security Reviewer, model TODO
+- **What Code0 found or changed:** Two risks. High: there is no login, so anyone who can reach the API can read, change or delete everything. Medium: there is no limit on the number of requests or on the size of lists. It changed no files.
+- **What was wrong or not useful:** Nothing was wrong. The missing login was already listed as a known limitation in the README.
+- **What was checked, and how:** The routes were read, and no login check exists. 200 create requests were sent at once, with Claude's help, and all 200 were accepted.
+- **What I checked myself:** TODO
+- **Final result (commit link):** Missing login: accepted for a public demo that has only sample data. Request limit: Claude added one of 100 requests a minute for each visitor, with a test (35af1a9). Lists still have no page limit, which is accepted for a small demo.
+- **Screenshot:** TODO
