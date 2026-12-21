@@ -83,7 +83,7 @@ Every error looks the same:
 { "error": { "code": "VALIDATION_ERROR", "message": "Please fix the fields below", "details": [] } }
 ```
 
-Codes used: 400 bad input, 404 not found, 409 conflict (duplicate name, or an action not allowed in the current status), 413 file too large, 500 unexpected. A 500 never shows internal details.
+Codes used: 400 bad input, 404 not found, 409 conflict (duplicate name, or an action not allowed in the current status), 413 file too large, 429 too many requests (100 a minute for each visitor), 500 unexpected. A 500 never shows internal details.
 
 ## CSV import
 
@@ -120,7 +120,7 @@ Every screen has loading, empty and error states. It works on a phone and with a
 ## Technology
 
 - **Client:** React, Vite, React Router, plain CSS
-- **Server:** Node, Express, Mongoose, Zod (validation), Multer and csv-parse (CSV)
+- **Server:** Node, Express, Mongoose, Zod (validation), Multer and csv-parse (CSV), express-rate-limit
 - **Tests:** Vitest, Supertest, mongodb-memory-server, React Testing Library
 - **Language:** JavaScript, to keep it easy to explain
 - **Deploy:** Vercel (client), Render (server), MongoDB Atlas (database)

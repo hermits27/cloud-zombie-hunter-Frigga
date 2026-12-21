@@ -20,6 +20,8 @@ function toAppError(error) {
   }
   if (error.type === 'entity.too.large') return tooLarge('The request is too large');
   if (error.type === 'entity.parse.failed') return badRequest('The request is not valid JSON');
+  // Express marks other unreadable requests with 400, such as a broken address.
+  if (error.status === 400) return badRequest('The request could not be read');
   return null;
 }
 

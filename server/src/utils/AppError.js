@@ -17,3 +17,5 @@ export const notFound = (message) => new AppError(404, 'NOT_FOUND', message);
 export const conflict = (message) => new AppError(409, 'CONFLICT', message);
 
 export const tooLarge = (message) => new AppError(413, 'TOO_LARGE', message);
+
+export const tooManyRequests = (message) => new AppError(429, 'TOO_MANY_REQUESTS', message);
