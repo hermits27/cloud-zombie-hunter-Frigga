@@ -1,0 +1,22 @@
+node_modules/
+dist/
+build/
+coverage/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Personal notes
+START_HERE.md
+HANDOFF.md
+
+# System and editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
+
+# Local database made by start.bat
+.local-db/

@@ -1,0 +1,535 @@
+/* Colours: a foggy cemetery morning. Purple is for zombies, marigold for savings. */
+:root {
+  --fog: #c9d4d6;
+  --mist: #e6ecec;
+  --slate: #24343b;
+  --slate-soft: #4a5b62;
+  --line: #94a6aa;
+  --zombie: #5b3a63;
+  --marigold: #eaa21b;
+  --moss: #3d5a3a;
+  --danger: #8f1f2f;
+
+  /* Keeps the header, pages and footer on the same left and right edges. */
+  --gutter: max(clamp(1rem, 5vw, 4rem), (100vw - 76rem) / 2);
+
+  --display: 'Bricolage Grotesque Variable', sans-serif;
+  --body: 'Atkinson Hyperlegible', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fog);
+  color: var(--slate);
+  font: 400 1.0625rem/1.55 var(--body);
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 650;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--zombie);
+  outline-offset: 3px;
+}
+
+.muted {
+  color: var(--slate-soft);
+}
+
+.lead {
+  max-width: 60ch;
+  margin-block: 0.75rem 1.5rem;
+  font-size: 1.25rem;
+}
+
+/* Header and footer */
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--mist);
+  z-index: 1;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1rem var(--gutter);
+}
+
+.brand {
+  font: 750 1.25rem var(--display);
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  padding-block: 0.4rem;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+nav a:hover {
+  border-color: var(--line);
+}
+
+nav a.active {
+  border-color: var(--zombie);
+  font-weight: 700;
+}
+
+.site-footer {
+  padding: 1.5rem var(--gutter);
+  color: var(--slate-soft);
+  font-size: 0.9375rem;
+}
+
+/* Pages */
+.page {
+  padding: 2rem var(--gutter) 3rem;
+}
+
+.page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.toast:not(:empty) {
+  width: fit-content;
+  margin-block: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--moss);
+  color: white;
+}
+
+.notice-error {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-left: 5px solid var(--danger);
+  background: var(--mist);
+}
+
+/* Burn meter: like the rolling numbers on an electricity meter */
+.burn {
+  display: grid;
+  grid-template-columns: auto minmax(18rem, 34rem);
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem 4rem;
+  padding: 2.5rem var(--gutter);
+  background: var(--zombie);
+  color: white;
+}
+
+.burn a {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #ffd27a;
+}
+
+.burn :focus-visible {
+  outline-color: white;
+}
+
+.meter-window {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-block: 0.75rem;
+  font: 700 clamp(2rem, 6vw, 4rem) / 1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+.meter-symbol {
+  padding-inline: 0.1em;
+}
+
+.meter-digit {
+  width: 1.05em;
+  padding-block: 0.28em;
+  text-align: center;
+  color: var(--slate);
+  background: linear-gradient(#93a3a6, #f4f7f7 30%, #f4f7f7 70%, #93a3a6);
+}
+
+.meter-digit-decimal {
+  color: var(--danger);
+}
+
+/* Zombie list */
+.zombie-list,
+.graves,
+.reasons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zombie-list {
+  margin-block: 1rem;
+}
+
+.zombie {
+  display: grid;
+  grid-template-columns: 1fr minmax(10rem, 18rem) auto;
+  align-items: center;
+  gap: 1rem 2.5rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.zombie-cost {
+  font: 700 1.375rem var(--display);
+}
+
+.cost-bar {
+  height: 0.6rem;
+  margin-top: 0.4rem;
+  background: var(--zombie);
+}
+
+.warning {
+  color: var(--danger);
+}
+
+/* Buttons */
+button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--slate);
+  border-radius: 0;
+  background: var(--slate);
+  color: white;
+  font: 700 1rem var(--body);
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--zombie);
+  border-color: var(--zombie);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.button-quiet {
+  background: transparent;
+  color: var(--slate);
+}
+
+.button-quiet:hover {
+  color: white;
+}
+
+.button-link {
+  min-height: 2rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--slate);
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.button-link:hover {
+  background: none;
+  color: var(--zombie);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Forms */
+.filters {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+}
+
+input:not([type='checkbox']),
+select,
+textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--slate-soft);
+  border-radius: 0;
+  background: white;
+  color: var(--slate);
+  font: inherit;
+}
+
+[aria-invalid='true'] {
+  border: 2px solid var(--danger);
+}
+
+.field-error {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.field-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.field-check input {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+dialog {
+  width: min(36rem, calc(100vw - 2rem));
+  padding: 1.75rem;
+  border: 0;
+  border-top: 8px solid var(--zombie);
+  background: var(--mist);
+  color: var(--slate);
+}
+
+dialog::backdrop {
+  background: rgb(36 52 59 / 65%);
+}
+
+dialog form {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.import-result ul {
+  max-height: 12rem;
+  margin-block: 0.5rem 0;
+  padding-left: 1.25rem;
+  overflow-y: auto;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  padding: 0.5rem 1rem 0.5rem 0;
+  text-align: left;
+}
+
+tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+tbody th,
+td {
+  padding: 0.9rem 1rem 0.9rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+tbody th {
+  overflow-wrap: anywhere;
+}
+
+tbody th .muted {
+  display: block;
+  font-weight: 400;
+}
+
+table .number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.row-actions .button-link {
+  margin-right: 0.9rem;
+}
+
+.condition {
+  display: inline-block;
+  padding: 0 0.6rem;
+  background: var(--mist);
+}
+
+.condition-zombie {
+  background: var(--zombie);
+  color: white;
+}
+
+.condition-kept {
+  background: var(--marigold);
+}
+
+.condition-buried {
+  background: var(--slate-soft);
+  color: white;
+}
+
+/* Graveyard */
+.graves {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 2.5rem 2rem;
+  margin-top: 2rem;
+}
+
+.graves li {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 1rem;
+}
+
+.stone {
+  display: grid;
+  align-content: end;
+  gap: 0.35rem;
+  width: 100%;
+  min-height: 17rem;
+  padding: 4.5rem 1.25rem 1.25rem;
+  border-bottom: 0.9rem solid var(--moss);
+  border-radius: 50% 50% 0 0 / 7rem 7rem 0 0;
+  background: var(--slate-soft);
+  color: white;
+  text-align: center;
+}
+
+.stone h2 {
+  font-size: 1.375rem;
+  overflow-wrap: anywhere;
+}
+
+.stone-saving {
+  margin-top: 0.75rem;
+  color: #ffd27a;
+  font: 700 1.25rem var(--display);
+}
+
+/* Small screens */
+@media (max-width: 60rem) {
+  .burn {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 44rem) {
+  .zombie,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Each table row becomes a small block, so nothing scrolls sideways. */
+  thead {
+    position: absolute;
+    left: -999px;
+  }
+
+  tbody tr,
+  tbody th,
+  td {
+    display: block;
+  }
+
+  tbody tr {
+    padding-block: 1rem;
+  }
+
+  tbody th,
+  td {
+    padding: 0.2rem 0;
+  }
+
+  table .number {
+    text-align: left;
+    font-weight: 700;
+  }
+}

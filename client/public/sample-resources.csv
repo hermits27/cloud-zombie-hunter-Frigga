@@ -1,0 +1,6 @@
+name,provider,type,owner,monthly_cost_inr,avg_cpu_percent,last_used_date,attached
+festival-sale-server,aws,server,Karan,8700,1.2,2026-10-25,
+client-demo-db,azure,database,,5300,0.8,2026-09-14,
+unused-snapshot-disk,gcp,disk,Meera,1200,,2026-08-02,no
+payments-api,aws,server,Asha,16400,52,,
+broken-row-example,aws,server,Asha,cheap,20,,
