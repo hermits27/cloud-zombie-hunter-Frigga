@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { api } from '../api/client.js';
 import { PROVIDER_LABELS, TYPE_LABELS } from '../utils/format.js';
+import { DataGuide } from './DataGuide.jsx';
 import { Dialog } from './Dialog.jsx';
 
 const EMPTY = {
@@ -98,6 +99,7 @@ export function ResourceForm({ resource, onClose, onDone }) {
             {error.message}
           </p>
         )}
+        <DataGuide />
         <div className="form-grid">
           <label className="field field-wide">
             Name

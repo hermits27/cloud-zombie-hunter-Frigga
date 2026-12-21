@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { api } from '../api/client.js';
+import { DataGuide } from './DataGuide.jsx';
 import { Dialog } from './Dialog.jsx';
 
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
@@ -36,6 +37,7 @@ export function ImportDialog({ onClose, onImported }) {
           </a>
           .
         </p>
+        <DataGuide />
         <label className="field">
           CSV file
           <input
