@@ -1,24 +1,21 @@
 import { describe, formatRupees } from '../utils/format.js';
 import { Reasons } from './Reasons.jsx';
 
-export function ZombieRow({ zombie, highestCost, onAction }) {
-  // The most expensive zombie gets a full bar. The others are compared to it.
-  const barWidth = highestCost > 0 ? (zombie.monthlyCostInr / highestCost) * 100 : 0;
-
+// Explains the selected zombie and lets the user decide what happens to it.
+export function ZombieDetails({ zombie, busy, onAction }) {
   return (
-    <li className="zombie">
-      <div>
-        <h3>{zombie.name}</h3>
+    <div className="details">
+      <div aria-live="polite">
+        <h2>
+          {`${zombie.name} costs ${formatRupees(zombie.monthlyCostInr)} a month`}
+        </h2>
         <p className="muted">{describe(zombie)}</p>
         <Reasons resource={zombie} />
-      </div>
-      <div>
-        <strong className="zombie-cost">{formatRupees(zombie.monthlyCostInr)}</strong> a month
-        <div className="cost-bar" style={{ width: `${barWidth}%` }} />
       </div>
       <div className="button-row">
         <button
           type="button"
+          disabled={busy}
           aria-label={`Bury ${zombie.name}`}
           onClick={() => onAction('bury', zombie)}
         >
@@ -27,12 +24,13 @@ export function ZombieRow({ zombie, highestCost, onAction }) {
         <button
           type="button"
           className="button-quiet"
+          disabled={busy}
           aria-label={`Keep ${zombie.name}`}
           onClick={() => onAction('keep', zombie)}
         >
           Keep
         </button>
       </div>
-    </li>
+    </div>
   );
 }

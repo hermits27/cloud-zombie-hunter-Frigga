@@ -1,4 +1,5 @@
 import { Link, NavLink, Route, Routes } from 'react-router';
+import { Rack } from './components/Rack.jsx';
 import { Dashboard } from './pages/Dashboard.jsx';
 import { Graveyard } from './pages/Graveyard.jsx';
 import { NotFound } from './pages/NotFound.jsx';
@@ -12,6 +13,7 @@ export function App() {
       </a>
       <header className="site-header">
         <Link className="brand" to="/">
+          <Rack mood="zombie" />
           Cloud Zombie Hunter
         </Link>
         <nav aria-label="Main">
