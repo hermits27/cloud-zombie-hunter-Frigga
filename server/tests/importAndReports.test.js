@@ -47,6 +47,31 @@ describe('CSV import', () => {
     });
   });
 
+  it('imports a file with exactly 500 rows, the limit', async () => {
+    const rows = Array.from({ length: 500 }, (_, index) =>
+      `resource-${index},aws,server,,1,,,`,
+    ).join('\n');
+    const response = await upload(`${HEADER}\n${rows}`);
+    expect(response.status).toBe(200);
+    expect(response.body.imported).toBe(500);
+    expect(response.body.errors).toEqual([]);
+  });
+
+  it('accepts a UTF-8 BOM and case-insensitive column names', async () => {
+    const header = HEADER.toUpperCase();
+    const response = await upload(`\uFEFF${header}\nweb,aws,server,,10,,,`);
+    expect(response.body).toEqual({ imported: 1, errors: [] });
+    expect(await Resource.findOne({ name: 'web' }).lean()).not.toBeNull();
+  });
+
+  it('imports a repeated row once and reports the second one', async () => {
+    const response = await upload(`${HEADER}\nweb,aws,server,,10,,,\nweb,aws,server,,10,,,`);
+    expect(response.body).toEqual({
+      imported: 1,
+      errors: [{ row: 3, messages: ['"web" already exists for aws'] }],
+    });
+  });
+
   it.each([
     ['an empty file', '', 'The CSV file is empty'],
     ['a file with only a header', HEADER, 'The CSV file has a header but no rows'],
