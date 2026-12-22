@@ -1,6 +1,6 @@
 # Demo Video (Hinglish)
 
-- **File:** [demo/cloud-zombie-hunter-demo.mp4](demo/cloud-zombie-hunter-demo.mp4), 78 seconds, 1920x1080
+- **File:** [client/public/demo.mp4](../client/public/demo.mp4), also [on the live site](https://cloud-zombie-hunter-frigga.vercel.app/demo.mp4), 78 seconds, 1920x1080
 - **Voice:** ElevenLabs, "Mayank", with Hinglish captions
 - **Picture:** recordings of the real app, running with sample data and a temporary database
 - **Guide:** the zombie rack from the app

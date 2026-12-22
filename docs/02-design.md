@@ -99,19 +99,24 @@ Columns: `name,provider,type,owner,monthly_cost_inr,avg_cpu_percent,last_used_da
 ```
 +--------------------------------------------------------------+
 | CLOUD ZOMBIE HUNTER     Dashboard | Resources | Graveyard    |
-+--------------------------------------------------------------+
-|  Money burned since you opened this page                     |
-|  Rs 0.4821                                                   |
-|  7 zombies     Rs 38,400 wasted / month     Rs 5,200 saved   |
 |                                                              |
-|  WORST ZOMBIES                                               |
-|  old-demo-server   Rs 12,000/mo   [Keep]  [Bury]             |
-|    Not used for 45 days. Average CPU is only 2%.             |
-|    Warning: no owner                                         |
+|  Burned by zombies since you opened this page       ( moon ) |
+|  Rs 0.4821                                          ( Rs     |
+|  6 of your 10 resources look dead,                   5,220   |
+|  and still cost Rs 34,070 a month.                   saved ) |
+|    ____                                                      |
+|   |o  o|    ____                                             |
+|   |====|   |o  o|    ____                                    |
+|   |====|   |====|   |o  o|                                   |
+|===|====|===|====|===|====|===================================|
+|  old-demo   black-    ml-exp      (names and monthly cost)   |
++--------------------------------------------------------------+
+|  old-demo-server costs Rs 12,400 a month      [Bury] [Keep]  |
+|  Not used for 45 days. Average CPU is only 2%. No owner.     |
 +--------------------------------------------------------------+
 ```
 
-1. **Dashboard:** counter, totals, worst zombies, Keep and Bury.
+1. **Dashboard:** counter, totals and the five most expensive zombies as racks in a graveyard. A taller rack costs more. The moon grows as savings grow. Selecting a rack shows its reasons, Keep and Bury.
 2. **Resources:** table, search, filters, add, edit, delete, CSV upload.
 3. **Graveyard:** a tombstone for each buried resource, savings, Resurrect.
 

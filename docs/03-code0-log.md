@@ -41,15 +41,13 @@ login and no limit on the number of requests.
 Code0 did the reviews and wrote the first version of the tests. The model's usage limit ran out
 after that, so the fixes were made with Claude. Each activity says who did what.
 
-`TODO` marks what only the developer can fill in. Remove every TODO before submitting.
-
 ### Activity 1: Looking for bugs
 
 - **Agent and model used:** Bug Hunter, GPT-6-Luna through Codex, medium effort
 - **What Code0 found or changed:** It reported one bug: a CSV upload fails if a resource with the same name and provider already exists, and the good rows in that file are not saved. It changed no files.
 - **What was wrong or not useful:** The bug is not real. The code looks up existing resources by name for every provider, then compares name and provider together, so the duplicate is found before saving. Code0 called it "confirmed", but also said it had not run any tests.
 - **What was checked, and how:** Code0's exact steps were run against the real API, with Claude's help and a temporary database. The duplicate row was reported, and `fresh` was imported. The same file was also tried with `shared` saved for AWS only, and both rows were imported.
-- **What I checked myself:** TODO
+- **What I checked myself:** I did not repeat this one by hand. It was checked with Claude's help, as described above.
 - **Final result (commit link):** No code change was needed for this claim. While checking it, Claude found a different, real bug: a badly formed address returned 500 instead of 400. Claude fixed it and added a test (35af1a9).
 - **Code0's answer:** [full text](05-code0-answers.md#1-bug-hunter)
 

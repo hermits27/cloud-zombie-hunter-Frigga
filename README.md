@@ -1,82 +1,94 @@
 # Cloud Zombie Hunter
 
-A MERN app that finds forgotten cloud resources, explains why they look unused, and shows the money they waste.
+**Find the cloud servers everyone forgot, and see what they cost you.**
 
-Teams create servers, disks and databases for demos and old projects, then forget them. The bill keeps coming. This app shows these "zombies" and helps the team decide: **keep** each one with a reason, or **bury** it and track the savings.
+[Open the live app](https://cloud-zombie-hunter-frigga.vercel.app) | [Watch the 78-second demo (Hinglish)](https://cloud-zombie-hunter-frigga.vercel.app/demo.mp4)
 
-![Dashboard](docs/screenshots/dashboard.png)
+![A forgotten server is buried and the monthly waste goes down](docs/screenshots/bury.gif)
 
-**Live demo:** _add link after deployment_
+*The API runs on a free server that sleeps when nobody is using it. The first visit can take up to a minute.*
 
-## Features
+## The problem
 
-- **Zombie detection** with clear rules, and a plain reason for every result. There is no AI inside the app.
-- **Live burn meter** showing the money wasted since the page opened.
-- **CSV upload** that saves good rows and explains each bad row with its row number.
-- **Keep, Bury and Resurrect.** Keep needs a reason and lasts 30 days, then the resource is checked again.
-- **Graveyard** with the savings from each buried resource.
-- **Add, edit, delete, search and filter** resources.
-- Works on phones and with a keyboard.
+Someone starts a server for a demo. The demo ends and everyone moves on, but nobody switches the server off. The bill keeps coming every month.
 
-| Resources | Graveyard | CSV upload |
-|---|---|---|
-| ![Resources](docs/screenshots/resources.png) | ![Graveyard](docs/screenshots/graveyard.png) | ![CSV upload](docs/screenshots/csv-import.png) |
+Later, somebody sees it on the bill. They don't know who owns it or whether it is safe to remove, so they leave it alone. One forgotten server is easy to miss. Ten of them are real money.
 
-### When is something a zombie?
+I call these forgotten servers, disks and databases **cloud zombies**: dead, but still eating.
 
-| Rule | Condition |
+## What the app does
+
+You add your cloud resources, one by one or as a CSV file. The app then shows:
+
+- **which ones look dead**, with the reason in plain words, such as "Not used for 45 days"
+- **what they cost**, with a counter that shows money being wasted while you watch
+- **what to do next**: bury it or keep it
+
+Every zombie stands in a graveyard. The taller it is, the more it costs.
+
+| If you choose | What happens |
 |---|---|
-| Unused | Last used 14 or more days ago |
-| Idle CPU | A server or database with average CPU under 5% |
-| Unattached | A disk or IP address not attached to a server |
+| **Bury** | It moves to the Graveyard, and the app starts counting what you save. |
+| **Keep** | You write why you need it. The app leaves it alone for 30 days, then checks it again. |
+| **Resurrect** | You changed your mind. It goes back to the active list. |
 
-One match is enough. Unknown values never count as proof. A missing owner is only a warning.
+Burying only updates your list. The app never touches your real cloud account.
 
-## Technologies
+### How it decides
 
-- **Frontend:** React, Vite, React Router, plain CSS
-- **Backend:** Node.js, Express, Mongoose, Zod, Multer, csv-parse
-- **Database:** MongoDB
-- **Testing:** Vitest, Supertest, mongodb-memory-server, React Testing Library
+A resource is a zombie if **any one** of these is true:
 
-## Architecture
+1. It was last used 14 or more days ago.
+2. It is a server or database, and its average CPU use is under 5%.
+3. It is a disk or IP address that is not attached to anything.
+
+There is no AI in this decision, only these rules. If a value is unknown, the app does not guess. A backup server can look idle and still be important, so a person always makes the final choice.
+
+### Screenshots
+
+| Dashboard | Resources |
+|---|---|
+| ![Dashboard with zombies and their cost](docs/screenshots/dashboard.png) | ![List of resources with search and filters](docs/screenshots/resources.png) |
+| **Graveyard** | **CSV upload** |
+| ![Buried resources and the money saved](docs/screenshots/graveyard.png) | ![CSV upload that explains a wrong row](docs/screenshots/csv-import.png) |
+
+You can also add, edit, delete, search and filter resources. If a CSV has a wrong row, the good rows are saved and the app tells you what to fix. It works on a phone too.
+
+## How it is built
+
+| Part | Used for |
+|---|---|
+| **MongoDB** (Mongoose) | Storing the resources |
+| **Express and Node.js** | The API, with input checks (Zod), CSV reading and a request limit |
+| **React** (Vite) | The website, with plain CSS animations |
+| **Vitest** | 52 automated tests: 46 for the API and 6 for the website |
 
 ```
-React app  --HTTP/JSON-->  Express API  --Mongoose-->  MongoDB
-
-Inside the API:
-routes -> controllers -> services -> model
-                            |
-                            +-- zombieRules.js and money.js (pure functions)
+React website  -->  Express API  -->  MongoDB
+                        |
+   routes -> controllers -> services -> model
+                               |
+                     zombie rules and money calculations
 ```
 
-- **Routes** connect addresses to controllers.
-- **Controllers** validate the request and send the response.
-- **Services** hold the logic.
-- **The zombie result is calculated on every read, not saved.** A resource can become a zombie just because time passes, so a saved result would go out of date.
-- **All errors use one format**, and unexpected errors never show internal details.
+Two choices I would explain first:
 
-More detail: [problem statement](docs/01-problem-statement.md) and [design with the full API list](docs/02-design.md).
+- **The zombie result is never saved.** It is worked out each time you open the app, because a server can become a zombie just by sitting there another day.
+- **The rules are separate from the database.** They are small functions, so exact limits like 13 and 14 days are easy to test.
 
-## Setup
+More detail: [problem statement](docs/01-problem-statement.md) and [design, with every API address](docs/02-design.md).
 
-You need Node.js 20.19 or newer, and MongoDB (installed locally, or a free MongoDB Atlas database).
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 22 or newer, and MongoDB on your computer or a free MongoDB Atlas database.
 
 ```bash
-git clone <your-repository-url>
-cd cloud-zombie-hunter
+git clone https://github.com/hermits27/cloud-zombie-hunter-Frigga.git
+cd cloud-zombie-hunter-Frigga
 npm run install:all
 ```
 
-Copy `server/.env.example` to `server/.env`, then set `MONGODB_URI`:
-
-```
-PORT=5000
-MONGODB_URI=mongodb://127.0.0.1:27017/cloud-zombie-hunter
-CLIENT_ORIGIN=http://localhost:5173
-```
-
-## Run
+Copy `server/.env.example` to a new file called `server/.env`. It already works with a local MongoDB. For Atlas, change `MONGODB_URI`. Then start the app:
 
 ```bash
 npm run dev
@@ -84,44 +96,43 @@ npm run dev
 
 Open http://localhost:5173 and click **Try it with sample data**.
 
-On Windows, you can double-click `start.bat` instead. It creates `server/.env`, starts MongoDB if it is installed, installs the packages and opens the app.
-
-## Test
+To run the tests and the code check:
 
 ```bash
 npm test
 npm run lint
 ```
 
-There are 46 automated tests: 40 for the backend and 6 for the frontend. The backend tests use a temporary MongoDB, so your own data is not touched. The first run downloads it and can take a few minutes.
+The first test run downloads a temporary MongoDB, so it can take a few minutes. Your own data is not touched.
 
-They cover the exact limits of each rule, money calculations, validation, status changes, CSV errors, and the main screens.
+## How I used Code0
 
-## Deployment
+I used the Code0 extension in VS Code for three tasks, with GPT-6-Luna through Codex.
 
-| Part | Service | Settings |
-|---|---|---|
-| Database | MongoDB Atlas | Copy the connection string |
-| API | Render | Root `server`, build `npm install`, start `npm start`. Set `MONGODB_URI` and `CLIENT_ORIGIN` (the Vercel address, without a slash at the end) |
-| Website | Vercel | Root `client`. Set `VITE_API_URL` (the Render address, without a slash at the end) |
+| Task | How it helped | What was checked | Result |
+|---|---|---|---|
+| **1. Finding bugs** (Bug Hunter) | It pointed at duplicate rows in the CSV upload as a possible bug. | Its exact steps were run against the real API. The duplicate was handled correctly. | No bug there. Checking it led to a different, real one: a broken web address gave a server error. That is fixed. |
+| **2. Writing tests** (Test Writer) | It suggested three useful cases: exactly 500 rows, a file with a hidden first character, and repeated rows. | The tests failed because each row had an extra comma. | The rows were corrected. I ran all the tests myself and they passed. |
+| **3. Security review** (Security Reviewer) | It found that there is no login and no limit on requests. | I opened the API in a private window and could see the data. 200 requests at once were all accepted. | Each visitor now gets 100 requests a minute. No login is an accepted limit of this demo. |
 
-## AI development experience
+**What I learned:** Code0 was quick at showing where to look, but its answers still had to be tested. One was wrong and one was incomplete.
 
-### Code0
+The model's usage limit ran out after these tasks, so the fixes were made with Claude. The [activity log](docs/03-code0-log.md) says who did what, and [Code0's full answers](docs/05-code0-answers.md) are saved too.
 
-<!-- Fill this in from docs/03-code0-log.md before submitting. Describe only work that was really done in Code0. -->
+**Other AI help:** I used Claude to plan the app and to write much of the code, tests, documents and the demo video. The voice in the video is from ElevenLabs.
 
-_Pending: 3-5 real activities, with what Code0 did, what I checked, and the result._
+## Known limits
 
-### Claude
-
-Claude was used to help plan the app and write the first version of the code, tests and documentation.
-
-## Known limitations
-
-- Resource data is entered by the user. The app does not connect to a real cloud account.
-- Burying only updates the list. It never deletes a real resource.
-- There is no login, so anyone with the live link can change the demo data.
+- The app only knows what you enter. It is not connected to a real cloud account, so wrong data gives wrong answers. The upload window explains where to find each value.
+- There is no login. Anyone with the live link can change the demo data.
 - Costs are estimates in rupees, using a 30-day month.
-- Deleting a buried record also removes its savings from the total.
-- Free hosting can be slow on the first request.
+- If two people upload the same resources at the same moment, some rows can be saved even though an error is shown.
+- If an upload is cut off halfway, the app shows a general error instead of explaining it.
+
+**Next step:** a read-only AWS connection that fills in CPU use, cost and attached status by itself.
+
+## About me
+
+I'm **Sujal Jadhav**, a final-year B.E. student in Artificial Intelligence and Data Science at Terna Engineering College. I built this for the Software Developer Intern assessment at Frigga Cloud Labs.
+
+[Portfolio](https://devsujal.me) | [GitHub](https://github.com/sujaljadhav14) | [LinkedIn](https://www.linkedin.com/in/sujal-jadhav-2b3b3b302/)
