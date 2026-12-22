@@ -11,9 +11,6 @@ export function createApp({ clientOrigin, requestsPerMinute = 100 }) {
   const app = express();
 
   app.disable('x-powered-by');
-  // Render puts one proxy in front of the app. This gives us the visitor's own
-  // address, so visitors do not share one request limit.
-  app.set('trust proxy', 1);
   app.use(cors({ origin: clientOrigin }));
   app.use('/api', limitRequests(requestsPerMinute));
   app.use(express.json({ limit: '100kb' }));

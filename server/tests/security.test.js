@@ -25,4 +25,14 @@ describe('protection from bad requests', () => {
       details: [],
     });
   });
+
+  it('counts each visitor separately behind Cloudflare', async () => {
+    const app = createApp({ clientOrigin, requestsPerMinute: 1 });
+    const visit = (address) =>
+      request(app).get('/api/unknown').set('CF-Connecting-IP', address);
+
+    await visit('203.0.113.1').expect(404);
+    await visit('203.0.113.1').expect(429);
+    await visit('203.0.113.2').expect(404);
+  });
 });
