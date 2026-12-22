@@ -59,7 +59,7 @@ after that, so the fixes were made with Claude. Each activity says who did what.
 - **What Code0 found or changed:** It added three tests to `server/tests/importAndReports.test.js`: exactly 500 rows, a UTF-8 BOM with uppercase column names, and the same row twice in one file.
 - **What was wrong or not useful:** The three ideas are good, but every test row has one comma too many. That makes 9 values for 8 columns, so the app correctly rejects the rows. Code0 could not run the tests because of an `EPERM` file permission error, so it did not notice.
 - **What was checked, and how:** The same CSV text was sent to the real API, with Claude's help. As written, 0 rows were imported. With one comma removed, all three cases gave the result the tests expect.
-- **What I checked myself:** TODO
+- **What I checked myself:** I ran `npm test` on 22 December. All 45 backend tests and 6 website tests passed, including these three.
 - **Final result (commit link):** Claude removed the extra commas and made two test names clearer. All three tests failed before that and pass now (52008f9). The full run is 45 backend and 6 website tests.
 - **Code0's answer:** [full text](05-code0-answers.md#2-test-writer)
 
@@ -69,6 +69,6 @@ after that, so the fixes were made with Claude. Each activity says who did what.
 - **What Code0 found or changed:** Two risks. High: there is no login, so anyone who can reach the API can read, change or delete everything. Medium: there is no limit on the number of requests or on the size of lists. It changed no files.
 - **What was wrong or not useful:** Nothing was wrong. The missing login was already listed as a known limitation in the README.
 - **What was checked, and how:** The routes were read, and no login check exists. 200 create requests were sent at once, with Claude's help, and all 200 were accepted.
-- **What I checked myself:** TODO
-- **Final result (commit link):** Missing login: accepted for a public demo that has only sample data. Request limit: Claude added one of 100 requests a minute for each visitor, with a test (35af1a9). Lists still have no page limit, which is accepted for a small demo.
+- **What I checked myself:** I opened `/api/resources` in a private browser window. All the data was shown without any login.
+- **Final result (commit link):** Missing login: accepted for a public demo that has only sample data. Request limit: Claude added one of 100 requests a minute for each visitor, with a test (35af1a9). After deployment, the live API was found to count Render's proxy servers instead of visitors, so it now uses the address that Cloudflare sends (558d4e3). Lists still have no page limit, which is accepted for a small demo.
 - **Code0's answer:** [full text](05-code0-answers.md#3-security-reviewer)
