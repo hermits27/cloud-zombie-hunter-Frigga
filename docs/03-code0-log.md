@@ -2,7 +2,7 @@
 
 Only write what really happened. These notes become the Code0 section of the README.
 
-Save screenshots in `docs/screenshots/code0/`.
+Code0's full answers are in [05-code0-answers.md](05-code0-answers.md).
 
 ## The 3 prompts to run
 
@@ -51,7 +51,7 @@ after that, so the fixes were made with Claude. Each activity says who did what.
 - **What was checked, and how:** Code0's exact steps were run against the real API, with Claude's help and a temporary database. The duplicate row was reported, and `fresh` was imported. The same file was also tried with `shared` saved for AWS only, and both rows were imported.
 - **What I checked myself:** TODO
 - **Final result (commit link):** No code change was needed for this claim. While checking it, Claude found a different, real bug: a badly formed address returned 500 instead of 400. Claude fixed it and added a test (35af1a9).
-- **Screenshot:** TODO
+- **Code0's answer:** [full text](05-code0-answers.md#1-bug-hunter)
 
 ### Activity 2: Adding CSV tests
 
@@ -61,7 +61,7 @@ after that, so the fixes were made with Claude. Each activity says who did what.
 - **What was checked, and how:** The same CSV text was sent to the real API, with Claude's help. As written, 0 rows were imported. With one comma removed, all three cases gave the result the tests expect.
 - **What I checked myself:** TODO
 - **Final result (commit link):** Claude removed the extra commas and made two test names clearer. All three tests failed before that and pass now (52008f9). The full run is 45 backend and 6 website tests.
-- **Screenshot:** TODO
+- **Code0's answer:** [full text](05-code0-answers.md#2-test-writer)
 
 ### Activity 3: Security review
 
@@ -71,4 +71,4 @@ after that, so the fixes were made with Claude. Each activity says who did what.
 - **What was checked, and how:** The routes were read, and no login check exists. 200 create requests were sent at once, with Claude's help, and all 200 were accepted.
 - **What I checked myself:** TODO
 - **Final result (commit link):** Missing login: accepted for a public demo that has only sample data. Request limit: Claude added one of 100 requests a minute for each visitor, with a test (35af1a9). Lists still have no page limit, which is accepted for a small demo.
-- **Screenshot:** TODO
+- **Code0's answer:** [full text](05-code0-answers.md#3-security-reviewer)
